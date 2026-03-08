@@ -60,3 +60,22 @@ const multiplicationMap = nums.Mymap((num, i , arr)=>{
 })
 
 console.log(multiplicationMap)
+
+
+//filter polyfill
+//filter((num , i , arr)=>{ })
+Array.prototype.Myfilter = function(callback){
+    let temp = []
+    for(let i = 0 ; i < this.length ; i++){
+        if(callback(this[i] , i , this)) temp.push(this[i]);  //if this callback satisfies then only push the current element for which you are targeting
+    }
+    return temp
+}
+
+const lists = [1, 3 , 4 , 5 , 6]
+
+const morethanthree = lists.Myfilter((list , i , arr)=>{
+  return list > 3
+})
+
+console.log(morethanthree)
