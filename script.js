@@ -1,4 +1,4 @@
-//Debouncing 
+//Debouncing polyfills 
 function debounce(fn , delay){ //1
     let timerId 
 
@@ -19,7 +19,7 @@ const searchWithDebounce = debounce(search , 1000)
 searchWithDebounce('Ha')
 searchWithDebounce('Har')
 
-//Throttling 
+//Throttling polyfills 
 function throttle(fn , delay){
 let lastCall = 0 
 
@@ -41,3 +41,13 @@ const sendChatMessagesWithSlowMode = throttle(sendChatMessages , 2 * 1000)
 sendChatMessagesWithSlowMode("hi")
 sendChatMessagesWithSlowMode("hello")
 sendChatMessagesWithSlowMode("hi there")
+
+//map polyfills 
+//map((num , i , arr)=>{ })
+
+Array.prototype.Mymap = function(callback){ //what this prototype is doing it's adding my custom made Mymap function to the methods of this array in our current js file
+    let temp = []
+    for(let i = 0 ; i < this.length ; i++){
+        temp.push(callback(this[i] , i , this))
+    }
+}
