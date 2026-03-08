@@ -79,3 +79,24 @@ const morethanthree = lists.Myfilter((list , i , arr)=>{
 })
 
 console.log(morethanthree)
+
+//reduce polyfill
+//reduce((accumulator , currentVal , i , arr)=>{} , initialVal)
+
+Array.prototype.Myreduce = function(callback , initialVal){
+   var accumulator = initialVal //1st we need to assign the accumulator as an initial value
+
+   for(let i = 0 ; i < this.length ; i++){
+     accumulator = accumulator ? callback(accumulator , this[i] , i , this) : this[i] //what happens if users fails to give the initial value in our case we gave the initial value as 0 but what if user fails to give the initial value , so what happens is accumulator takes the first element as the initial value and 2nd element as the currentVal
+   }
+
+   return accumulator
+}
+
+const num = [1,2,3,4,5]
+
+const sum = nums.reduce((accumulator, curr , i , arr)=>{
+    return accumulator + curr
+},0)
+
+console.log(sum)
