@@ -50,6 +50,7 @@ Array.prototype.Mymap = function(callback){ //what this prototype is doing it's 
     for(let i = 0 ; i < this.length ; i++){
         temp.push(callback(this[i] , i , this))
     }
+    return temp
 }
 
 const nums = [1, 2, 3 , 4 , 5 , 6]
@@ -59,4 +60,3 @@ const multiplicationMap = nums.Mymap((num, i , arr)=>{
 })
 
 console.log(multiplicationMap)
-
