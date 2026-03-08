@@ -51,3 +51,11 @@ Array.prototype.Mymap = function(callback){ //what this prototype is doing it's 
         temp.push(callback(this[i] , i , this))
     }
 }
+
+const nums = [1, 2, 3 , 4 , 5 , 6]
+
+const multiplicationMap = nums.Mymap((num, i , arr)=>{
+    num * 3
+})
+
+console.log(multiplicationMap)
